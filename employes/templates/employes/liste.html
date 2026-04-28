@@ -1,0 +1,39 @@
+{% extends 'employes/base.html' %}
+{% block content %}
+<div class="card p-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h4 class="fw-bold mb-0">📋 Liste des employés</h4>
+        <form class="d-flex gap-2">
+            <input name="q" value="{{ q }}" class="form-control" placeholder="Rechercher...">
+            <button class="btn btn-primary">🔍</button>
+        </form>
+    </div>
+    <table class="table table-hover align-middle">
+        <thead class="table-dark">
+            <tr>
+                <th>#</th><th>Nom</th><th>Poste</th><th>Département</th>
+                <th>Salaire</th><th>Email</th><th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for e in employes %}
+        <tr>
+            <td>{{ e.id }}</td>
+            <td><strong>{{ e.nom }} {{ e.prenom }}</strong></td>
+            <td>{{ e.poste }}</td>
+            <td><span class="badge bg-secondary">{{ e.departement }}</span></td>
+            <td class="text-success fw-bold">{{ e.salaire|floatformat:0 }} MAD</td>
+            <td>{{ e.email }}</td>
+            <td>
+                <a href="{% url 'modifier' e.pk %}" class="btn btn-warning btn-sm">✏️</a>
+                <a href="{% url 'supprimer' e.pk %}" class="btn btn-danger btn-sm">🗑️</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="7" class="text-center text-muted">Aucun employé trouvé.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    <p class="text-muted">Total : {{ employes|length }} employé(s)</p>
+</div>
+{% endblock %}
